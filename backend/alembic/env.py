@@ -1,29 +1,25 @@
-import os
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from alembic import context
+from app.core.config import DATABASE_URL
 from app.database.base import Base
-from app.models.item import Item  # noqa: F401
+from app.models import Cliente, Peca, Veiculo
 
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-database_url = os.getenv("DATABASE_URL")
+config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
 
-if not database_url:
-    raise RuntimeError("A variável de ambiente DATABASE_URL não foi configurada.")
-
-# Permite que o Alembic encontre a estrutura das tabelas ORM.
 target_metadata = Base.metadata
 
 
-def run_migrations_offline() -> None:
+def run_migrations_offline():
     context.configure(
-        url=database_url,
+        url=config.get_main_option("sqlalchemy.url"),
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
@@ -34,13 +30,9 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
-def run_migrations_online() -> None:
-    # Usa a URL fornecida pelo ambiente, sem armazenar credenciais no ini.
-    configuration = config.get_section(config.config_ini_section) or {}
-    configuration["sqlalchemy.url"] = database_url
-
+def run_migrations_online():
     connectable = engine_from_config(
-        configuration,
+        config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
     )
