@@ -1,9 +1,10 @@
+
 [project]
 name = "backend"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "Breno-N4scimento",email = "elbrienonascimento2003@gmail.com"}
+    {name = "Breno-N4scimento", email = "elbrienonascimento2003@gmail.com"}
 ]
 license = "MIT"
 requires-python = ">=3.14"
@@ -31,3 +32,6 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.ruff.lint]
 ignore = ["EXE002"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]

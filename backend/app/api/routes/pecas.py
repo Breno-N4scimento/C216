@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
-from app.schemas.peca import PecaCreate, PecaUpdate, PecaResponse
+from app.schemas.peca import PecaCreate, PecaResponse, PecaUpdate
 from app.services import peca as service
 
 router = APIRouter(prefix="/pecas", tags=["Peças"])

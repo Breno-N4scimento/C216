@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
-from app.schemas.veiculo import VeiculoCreate, VeiculoUpdate, VeiculoResponse
+from app.schemas.veiculo import VeiculoCreate, VeiculoResponse, VeiculoUpdate
 from app.services import veiculo as service
 
 router = APIRouter(prefix="/veiculos", tags=["Veículos"])

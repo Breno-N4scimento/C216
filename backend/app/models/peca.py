@@ -1,4 +1,4 @@
-from sqlalchemy import Numeric, String, Integer
+from sqlalchemy import Integer, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base

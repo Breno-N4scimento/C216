@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
-from app.schemas.cliente import ClienteCreate, ClienteUpdate, ClienteResponse
+from app.schemas.cliente import ClienteCreate, ClienteResponse, ClienteUpdate
 from app.services import cliente as service
 
 router = APIRouter(prefix="/clientes", tags=["Clientes"])
