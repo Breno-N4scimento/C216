@@ -1,17 +1,17 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ClienteCreate(BaseModel):
     nome: str = Field(min_length=2, max_length=100)
     telefone: str = Field(min_length=8, max_length=20)
-    email: EmailStr | None = None
+    email: str | None = None
     cpf: str = Field(min_length=11, max_length=14)
 
 
 class ClienteUpdate(BaseModel):
     nome: str | None = Field(default=None, min_length=2, max_length=100)
     telefone: str | None = Field(default=None, min_length=8, max_length=20)
-    email: EmailStr | None = None
+    email: str | None = None
     cpf: str | None = Field(default=None, min_length=11, max_length=14)
 
 
