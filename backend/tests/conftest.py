@@ -11,6 +11,7 @@ from app.database.dependencies import get_db
 from app.main import app
 from app.models import Cliente, Peca, Veiculo
 
+
 TEST_DATABASE_URL = os.getenv(
     "TEST_DATABASE_URL",
     "postgresql+psycopg://postgres:postgres@localhost:5432/oficina_facil_test",
