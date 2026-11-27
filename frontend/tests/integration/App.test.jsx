@@ -1,86 +1,61 @@
-import { render, screen } from "@testing-library/react";
+
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import App from "../../src/App";
+import { api } from "../../src/services/api";
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
+vi.mock("../../src/services/api", () => ({
+  api: {
+    list: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    remove: vi.fn(),
+  },
+}));
 
-it("cadastra um item e o exibe na lista", async () => {
-  const user = userEvent.setup();
-
-  const newItem = {
-    id: 1,
-    name: "Notebook",
-    description: "14 polegadas",
-  };
-
-  const fetchMock = vi.fn(async (_url, options = {}) => {
-    if (options.method === "POST") {
-      return {
-        ok: true,
-        json: async () => newItem,
-      };
-    }
-
-    return {
-      ok: true,
-      json: async () => [],
-    };
+describe("App", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    api.list.mockResolvedValue([]);
   });
 
-  vi.stubGlobal("fetch", fetchMock);
+  afterEach(() => {
+    cleanup();
+  });
 
-  render(<App />);
+  it("exibe o módulo de clientes inicialmente", async () => {
+    render(<App />);
 
-  await user.type(screen.getByLabelText("Nome"), "Notebook");
-  await user.type(screen.getByLabelText("Descrição"), "14 polegadas");
+    expect(
+      await screen.findByText("Novo cadastro"),
+    ).toBeInTheDocument();
 
-  await user.click(screen.getByRole("button", { name: "Adicionar" }));
+    expect(api.list).toHaveBeenCalledWith("/clientes/");
+  });
 
-  expect(
-    await screen.findByRole("heading", { name: "Notebook" }),
-  ).toBeInTheDocument();
+  it("permite navegar entre os módulos", async () => {
+    const user = userEvent.setup();
 
-  expect(screen.getByText("14 polegadas")).toBeInTheDocument();
+    render(<App />);
 
-  expect(fetchMock).toHaveBeenCalledWith(
-    expect.stringContaining("/items"),
-    expect.objectContaining({
-      method: "POST",
-      body: JSON.stringify({
-        name: "Notebook",
-        description: "14 polegadas",
-      }),
-    }),
-  );
-});
+    await screen.findByText("Novo cadastro");
 
-it("exibe uma mensagem enquanto carrega os itens", () => {
-  const fetchMock = vi.fn(() => new Promise(() => {}));
+    const vehicleButtons = await screen.findAllByRole("button", {
+      name: /veículos/i,
+    });
 
-  vi.stubGlobal("fetch", fetchMock);
+    await user.click(vehicleButtons[0]);
 
-  render(<App />);
+    expect(api.list).toHaveBeenCalledWith("/veiculos/");
 
-  expect(screen.getByRole("status")).toHaveTextContent("Carregando itens...");
-});
+    const partButtons = await screen.findAllByRole("button", {
+      name: /peças/i,
+    });
 
-it("exibe uma mensagem quando ocorre erro ao carregar os itens", async () => {
-  const fetchMock = vi.fn(() =>
-    Promise.reject(new Error("Falha ao carregar itens.")),
-  );
+    await user.click(partButtons[0]);
 
-  vi.stubGlobal("fetch", fetchMock);
-
-  render(<App />);
-
-  expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Falha ao carregar itens.",
-  );
-
-  expect(
-    screen.getByRole("button", { name: "Tentar novamente" }),
-  ).toBeInTheDocument();
+    expect(api.list).toHaveBeenCalledWith("/pecas/");
+  });
 });
