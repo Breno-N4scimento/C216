@@ -1,4 +1,3 @@
-
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -28,9 +27,7 @@ describe("App", () => {
   it("exibe o módulo de clientes inicialmente", async () => {
     render(<App />);
 
-    expect(
-      await screen.findByText("Novo cadastro"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Novo cadastro")).toBeInTheDocument();
 
     expect(api.list).toHaveBeenCalledWith("/clientes/");
   });

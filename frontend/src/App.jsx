@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { CrudModule } from "./components/CrudModule";
 
@@ -116,9 +115,7 @@ export default function App() {
             OF
           </div>
           <div>
-            <h1 className="text-lg font-bold text-slate-900">
-              Oficina Fácil
-            </h1>
+            <h1 className="text-lg font-bold text-slate-900">Oficina Fácil</h1>
             <p className="text-xs text-slate-500">Sistema de gerenciamento</p>
           </div>
         </div>
@@ -135,16 +132,18 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveModule(item.id)}
                 aria-current={activeModule === item.id ? "page" : undefined}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${activeModule === item.id
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${
+                  activeModule === item.id
                     ? "bg-blue-50 text-blue-800"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
+                }`}
               >
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold ${activeModule === item.id
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold ${
+                    activeModule === item.id
                       ? "bg-blue-700 text-white"
                       : "bg-slate-100 text-slate-500"
-                    }`}
+                  }`}
                 >
                   {item.symbol}
                 </span>
@@ -187,10 +186,11 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveModule(item.id)}
-                className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${activeModule === item.id
+                className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${
+                  activeModule === item.id
                     ? "bg-blue-700 text-white"
                     : "bg-slate-100 text-slate-600"
-                  }`}
+                }`}
               >
                 {item.label}
               </button>
@@ -211,10 +211,7 @@ export default function App() {
             </p>
           </div>
 
-          <CrudModule
-            key={activeModule}
-            {...currentModule}
-          />
+          <CrudModule key={activeModule} {...currentModule} />
         </main>
       </div>
     </div>
