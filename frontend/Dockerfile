@@ -13,7 +13,6 @@ ENV VITE_API_URL=$VITE_API_URL
 
 RUN npm run build
 
-# Etapa 2: servir a aplicação com Nginx
 FROM nginx:alpine
 
 COPY --from=build /app/dist /usr/share/nginx/html
