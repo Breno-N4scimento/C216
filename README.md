@@ -6,7 +6,7 @@ O Oficina Fácil permite organizar informações de clientes, veículos e peças
 
 ## Demonstração
 
-**Vídeo de apresentação:** [Inserir link do vídeo aqui](LINK_DO_VIDEO)
+**Vídeo de apresentação:** https://drive.google.com/file/d/1FpEZZSHH4ncQUQGppepFPQvSIrl58N3X/view?usp=drive_link
 
 ## Funcionalidades
 
