@@ -1,4 +1,3 @@
-
 import { expect, test } from "@playwright/test";
 
 test.describe("Oficina Fácil - E2E", () => {
@@ -13,7 +12,10 @@ test.describe("Oficina Fácil - E2E", () => {
   });
 
   test("permite navegar entre os módulos", async ({ page }) => {
-    await page.getByRole("button", { name: /veículos/i }).first().click();
+    await page
+      .getByRole("button", { name: /veículos/i })
+      .first()
+      .click();
 
     await expect(page.getByLabel("Marca")).toBeVisible();
     await expect(page.getByLabel("Modelo")).toBeVisible();

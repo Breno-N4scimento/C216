@@ -14,7 +14,7 @@ on:
 
 jobs:
   build:
-    name: Check and Build Frontend
+  name: Build Frontend
     runs-on: ubuntu-latest
 
     defaults:
