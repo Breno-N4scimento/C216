@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# PyCharm
+.idea/
+
+# Environment variables
+.env
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+
+# Node.js dependencies
+node_modules/
+
+# Frontend build
+frontend/dist/
+
+# Test coverage
+coverage/
+
+# Environment variables
+.env.*
+!.env.example
+
+frontend/test-results/
+frontend/playwright-report/
